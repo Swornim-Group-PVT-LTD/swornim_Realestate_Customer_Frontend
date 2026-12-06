@@ -1,0 +1,58 @@
+.background {
+  flex: 1;
+  background: #074b5a;
+}
+
+.team {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.75rem, 4vw, 3rem);
+  color: white;
+  text-align: center;
+}
+
+.team h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.04em; }
+.subtitle { margin: 0.3rem 0 2rem; color: #e0f0f3; }
+
+.cards { --team-gap: var(--card-gap, 2rem); }
+.cards :global(.slick-list) { margin-inline: calc(-0.5 * var(--team-gap)); }
+.cards :global(.slick-slide) { padding-inline: calc(0.5 * var(--team-gap)); }
+.cards :global(.slick-prev) { left: -1.6rem; }
+.cards :global(.slick-next) { right: -1.6rem; }
+.cards :global(.slick-dots) { position: static; margin-top: 0.75rem; }
+.cards :global(.slick-dots li button::before) { color: #e0f0f3; opacity: 0.65; }
+.cards :global(.slick-dots li.slick-active button::before) { color: #ffac72; opacity: 1; }
+
+.slide { padding-block: 0.25rem 0.55rem; }
+.agent { max-width: 22rem; margin-inline: auto; }
+.profile { display: block; border-radius: 0.85rem; }
+.profile:focus-visible { outline: 2px solid #ffac72; outline-offset: 3px; }
+
+.portrait {
+  position: relative;
+  aspect-ratio: 5 / 5.25;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  background: #dff0f5;
+}
+
+.photo { object-fit: cover; object-position: center 24%; }
+.placeholder { object-fit: contain; padding: 20%; }
+
+.namePanel {
+  position: relative;
+  margin: -2.15rem 0.75rem 0;
+  padding: 0.75rem 0.65rem;
+  border: 1px solid #d4e6e9;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #083a47;
+  box-shadow: 0 4px 12px #08263026;
+}
+
+.profile:hover .namePanel { border-color: #78aeb8; }
+.agent h3 { font-weight: 800; }
+.agent p { color: #416168; font-size: 0.85rem; }
+.details { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.5rem; color: var(--mero-logo-orange); font-size: 0.8rem; font-weight: 700; }
+.profile:hover .details { text-decoration: underline; }
+.details svg { width: 0.9rem; }

@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mero-logo-orange: #f07323;
+  --mero-contact-orange: #f27423;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  /* background-color: #14222d; */
+}
+
+#noBorder {
+  --tw-ring-color: none !important;
+}

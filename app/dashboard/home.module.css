@@ -322,7 +322,7 @@
   border-radius: 0.8rem;
   box-shadow: 0 0.45rem 1.1rem #10282d80;
   transition: transform 220ms ease, border-color 220ms ease;
-  background: #fff8eb;
+  background: #fff8eb26;
   color: var(--teal);
 }
 
@@ -330,6 +330,8 @@
   z-index: -2;
   object-fit: cover;
   object-position: right 55%;
+  opacity: 0.88;
+  mask-image: linear-gradient(90deg, transparent 40%, #000 78%);
   transition: transform 220ms ease;
 }
 
@@ -337,7 +339,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #fff8eb 0 55%, #fff8ebed 68%, #fff8eb26 100%);
+  background: linear-gradient(90deg, #fff8ebe8 0 56%, #fff8ebd6 68%, #fff8eb1f 100%);
   content: "";
 }
 

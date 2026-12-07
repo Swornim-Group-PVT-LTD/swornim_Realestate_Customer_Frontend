@@ -9,6 +9,7 @@ import Listings from "../product/listings";
 import ProductsByPrice from "../product/productByPrice/productByPrice";
 import HomeNavigation from "./homeNavigation";
 import HomeSearch from "./homeSearch";
+import PropertyActions from "./propertyActions";
 import styles from "./home.module.css";
 
 const montserrat = Montserrat({ subsets: ["latin"] });
@@ -37,10 +38,12 @@ export default function Dashboard() {
           <h1 id="home-title">Find a place <strong>to call home.</strong></h1>
           <HomeSearch />
         </div>
-        <a className={styles.scroll} href="#available-properties">
+        <a className={styles.scroll} href="#property-actions">
           Scroll for properties <ChevronDownIcon aria-hidden="true" />
         </a>
       </section>
+
+      <PropertyActions />
 
       <section id="available-properties" className={styles.available} aria-label="Buy and rent">
         <Listings available />

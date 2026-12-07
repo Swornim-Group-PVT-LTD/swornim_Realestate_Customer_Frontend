@@ -24,14 +24,15 @@ export default function PropertyActions() {
             src={image}
             alt=""
             fill
-            sizes="(min-width: 1440px) 340px, (min-width: 1024px) 25vw, 48vw"
+            sizes="(min-width: 768px) 210px, 45vw"
             unoptimized
           />
           <span className={styles.actionContent}>
             <span className={styles.actionTitle}>{title}</span>
-            <span className={styles.actionDescription}>
-              {description} <ArrowRightIcon aria-hidden="true" />
-            </span>
+            <span className={styles.actionDescription}>{description}</span>
+          </span>
+          <span className={styles.actionArrow}>
+            <ArrowRightIcon aria-hidden="true" />
           </span>
         </Link>
       ))}

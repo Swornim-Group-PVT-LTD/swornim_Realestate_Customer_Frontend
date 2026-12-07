@@ -37,13 +37,12 @@ export default function Dashboard() {
         <div className={styles.heroContent}>
           <h1 id="home-title">Find a place <strong>to call home.</strong></h1>
           <HomeSearch />
+          <PropertyActions />
         </div>
-        <a className={styles.scroll} href="#property-actions">
+        <a className={styles.scroll} href="#available-properties">
           Scroll for properties <ChevronDownIcon aria-hidden="true" />
         </a>
       </section>
-
-      <PropertyActions />
 
       <section id="available-properties" className={styles.available} aria-label="Buy and rent">
         <Listings available />

@@ -30,7 +30,9 @@ const moreFilters = [
 
 export default function Search() {
   const router = useRouter();
-  const query = useSearchParams().get("filters");
+  const params = useSearchParams();
+  const query = params.get("filters");
+  const advanced = params.get("advanced") === "1";
   const [filters, setFilters] = useState(emptyFilters);
   const [categories, setCategories] = useState<Category[]>([]);
   const [subcategories, setSubcategories] = useState<Subcategory[]>([]);
@@ -40,10 +42,10 @@ export default function Search() {
   useEffect(() => {
     const restored = parseFilters(query);
     setFilters(restored);
-    if (details.current && (restored.PropertyStatus || restored.Location || moreFilters.some(([key]) => restored[key] !== ""))) {
+    if (details.current && (advanced || restored.PropertyStatus || restored.Location || moreFilters.some(([key]) => restored[key] !== ""))) {
       details.current.open = true;
     }
-  }, [query]);
+  }, [query, advanced]);
 
   useEffect(() => {
     const controller = new AbortController();

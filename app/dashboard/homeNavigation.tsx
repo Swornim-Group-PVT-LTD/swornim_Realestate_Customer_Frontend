@@ -11,7 +11,6 @@ const links = [
   { href: "#available-properties", label: "Properties" },
   { href: "#services", label: "Services" },
   { href: "#team", label: "Our team" },
-  { href: "/contact", label: "Contact us" },
 ];
 
 export default function HomeNavigation() {

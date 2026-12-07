@@ -1,52 +1,107 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import {
+  ArrowsPointingOutIcon, ChevronDownIcon, HomeModernIcon, MagnifyingGlassIcon,
+  MapPinIcon, Squares2X2Icon, TagIcon,
+} from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
-import { MagnifyingGlassIcon, MapPinIcon } from "@heroicons/react/24/outline";
-import { emptyFilters } from "../search/filters";
+import type { FormEvent, ReactNode } from "react";
+import { parseFilters } from "../search/filters";
 import styles from "./home.module.css";
 
-const modes = ["Buy", "Rent"] as const;
+function Filter({ label, icon: Icon, children }: {
+  label: string;
+  icon: typeof MapPinIcon;
+  children: ReactNode;
+}) {
+  return (
+    <details name="homepage-filters" className={styles.filter}>
+      <summary>
+        <Icon aria-hidden="true" />
+        <span>{label}</span>
+        <ChevronDownIcon aria-hidden="true" />
+      </summary>
+      <div className={styles.filterOptions}>{children}</div>
+    </details>
+  );
+}
 
 export default function HomeSearch() {
   const router = useRouter();
-  const [mode, setMode] = useState<(typeof modes)[number]>("Buy");
 
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
     const data = new FormData(event.currentTarget);
-    const filters = {
-      ...emptyFilters,
-      PropertyStatus: mode,
-      Location: String(data.get("location") ?? "").trim(),
-      MaxPrice: String(data.get("price") ?? ""),
-    };
-    const query = new URLSearchParams({ filters: JSON.stringify(filters) });
-    router.push(`/search/results?${query}`);
+    const filters = parseFilters(JSON.stringify(Object.fromEntries(data)));
+    const query = new URLSearchParams();
+    if (Object.values(filters).some(Boolean)) {
+      query.set("filters", JSON.stringify(filters));
+    }
+    if (submitter?.getAttribute("name") === "advanced") query.set("advanced", "1");
+    router.push(query.size ? `/search/results?${query}` : "/search/results");
   }
 
   return (
-    <form className={styles.search} aria-label="Find a property" onSubmit={search}>
-      <div className={styles.modes} role="group" aria-label="Property status">
-        {modes.map((item) => (
-          <button key={item} type="button" aria-pressed={mode === item} onClick={() => setMode(item)}>
-            {item}
-          </button>
-        ))}
-      </div>
+    <form
+      className={styles.search}
+      aria-label="Find a property"
+      onSubmit={search}
+      onInvalid={(event) => {
+        const field = event.target instanceof HTMLElement ? event.target.closest("details") : null;
+        if (field) field.open = true;
+      }}
+    >
       <div className={styles.fields}>
-        <label>
-          <span><MapPinIcon aria-hidden="true" /> Location</span>
-          <input type="search" name="location" placeholder="City or suburb" />
-        </label>
-        <label>
-          <span>Max price</span>
-          <input type="number" name="price" min="0" step="any" placeholder="Any price" />
-        </label>
-        <button className={styles.submit} type="submit" aria-label="Search properties">
-          <MagnifyingGlassIcon aria-hidden="true" />
+        <Filter label="Location" icon={MapPinIcon}>
+          <label>
+            City, suburb or address
+            <input type="search" name="Location" />
+          </label>
+        </Filter>
+        <Filter label="Type" icon={HomeModernIcon}>
+          <label>
+            Listing type
+            <select name="PropertyStatus">
+              <option value="">Any</option>
+              <option value="Buy">Buy</option>
+              <option value="Rent">Rent</option>
+            </select>
+          </label>
+        </Filter>
+        <Filter label="Rooms" icon={Squares2X2Icon}>
+          <label>
+            Bedrooms
+            <input type="number" name="RoomCount" min="0" step="1" />
+          </label>
+        </Filter>
+        <Filter label="Floor area" icon={ArrowsPointingOutIcon}>
+          <label>
+            Minimum area
+            <input type="number" name="MinArea" min="0" step="any" />
+          </label>
+          <label>
+            Maximum area
+            <input type="number" name="MaxArea" min="0" step="any" />
+          </label>
+        </Filter>
+        <Filter label="Price" icon={TagIcon}>
+          <label>
+            Minimum price
+            <input type="number" name="MinPrice" min="0" step="1" />
+          </label>
+          <label>
+            Maximum price
+            <input type="number" name="MaxPrice" min="0" step="1" />
+          </label>
+        </Filter>
+        <button className={styles.submit} type="submit">
+          <MagnifyingGlassIcon aria-hidden="true" /> Search
         </button>
       </div>
+      <button className={styles.advanced} type="submit" name="advanced">
+        Advanced search
+      </button>
     </form>
   );
 }

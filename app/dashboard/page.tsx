@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { Montserrat } from "next/font/google";
 import Link from "next/link";
 import SwornimLogo from "../../public/swornim-group.png";
-import { ArrowRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import Agent from "../agent/page";
 import ServiceLists from "../services/servicelists";
 import Listings from "../product/listings";
@@ -10,13 +11,15 @@ import HomeNavigation from "./homeNavigation";
 import HomeSearch from "./homeSearch";
 import styles from "./home.module.css";
 
+const montserrat = Montserrat({ subsets: ["latin"] });
+
 export default function Dashboard() {
   return (
-    <div className={styles.home}>
+    <div className={`${styles.home} ${montserrat.className}`}>
       <section id="home" className={styles.hero} aria-labelledby="home-title">
         <Image
           className={styles.heroImage}
-          src="/swornim-lifestyle.webp"
+          src="/swornim-terrace.webp"
           alt=""
           fill
           sizes="100vw"
@@ -31,13 +34,13 @@ export default function Dashboard() {
         </header>
 
         <div className={styles.heroContent}>
-          <h1 id="home-title">Find a place <em>to call home.</em></h1>
+          <h1 id="home-title">Find a place <strong>to call home.</strong></h1>
           <Link className={styles.cta} href="/contact">
-            Contact us <ArrowRightIcon aria-hidden="true" />
+            Contact us
           </Link>
         </div>
         <a className={styles.scroll} href="#property-search">
-          Explore properties <ChevronDownIcon aria-hidden="true" />
+          Scroll for properties <ChevronDownIcon aria-hidden="true" />
         </a>
       </section>
 

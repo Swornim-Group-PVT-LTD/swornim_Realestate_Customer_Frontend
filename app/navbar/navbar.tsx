@@ -16,45 +16,31 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-const homeLinks = [
-  { href: "/", label: "Home" },
-  { href: "/#available-properties", label: "Properties" },
-  { href: "/services", label: "Services" },
-  { href: "/agent", label: "Agents" },
-  { href: "/about", label: "About" },
-];
-
 export default function NavbarItem() {
   const pathname = usePathname();
-  const isHome = pathname === "/" || pathname === "/dashboard";
 
   return (
-    <Navbar className={isHome ? styles.homeNav : styles.nav}>
+    <Navbar className={styles.nav}>
       <NavbarBrand as={Link} href="/">
         <Image className={styles.brandLogo} src={SwornimLogo} alt="Swornim Group" width={88} height={55} priority />
       </NavbarBrand>
       <div className={styles.actions}>
-        {isHome ? (
-          <Link className={styles.homeContact} href="/contact">Contact us</Link>
-        ) : (
-          <Link href="/contactAgentForm" className={styles.appointment}>
-            <span>Book an appointment</span>
-            <CalendarDaysIcon aria-hidden="true" />
-          </Link>
-        )}
+        <Link href="/contactAgentForm" className={styles.appointment}>
+          <span>Book an appointment</span>
+          <CalendarDaysIcon aria-hidden="true" />
+        </Link>
         <NavbarToggle aria-label="Toggle navigation" />
       </div>
       <NavbarCollapse>
-        {(isHome ? homeLinks : links).map(({ href, label }) => {
-          const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"))
-            || (isHome && href === "/");
+        {links.map(({ href, label }) => {
+          const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
           return (
             <NavbarLink
               key={href}
               as={Link}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={isHome ? styles.homeLink : styles.link}
+              className={styles.link}
             >
               {label}
             </NavbarLink>

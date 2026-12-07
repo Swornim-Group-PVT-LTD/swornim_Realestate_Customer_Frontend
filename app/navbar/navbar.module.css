@@ -35,14 +35,6 @@
   .nav .link[aria-current="page"] { border-color: var(--mero-logo-orange); }
 }
 
-.homeNav {
-  max-width: 82rem;
-  margin-inline: auto;
-  padding: 0.85rem clamp(1rem, 5vw, 4rem);
-  color: #12383e;
-  background: #fff;
-}
-
 .brandLogo {
   width: 5.5rem;
   height: auto;
@@ -50,28 +42,3 @@
   border-radius: 0.35rem;
   background: #12383e;
 }
-
-.homeNav .homeLink {
-  color: #12383e;
-  font-weight: 600;
-}
-
-.homeNav .homeLink:hover,
-.homeNav .homeLink[aria-current="page"] {
-  color: #805306;
-}
-
-.homeContact {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.6rem;
-  padding-inline: clamp(0.9rem, 3vw, 1.75rem);
-  border: 1px solid #e2bd6d;
-  border-radius: 999px;
-  background: #fff7e4;
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.homeContact:hover { background: #fbc052; }

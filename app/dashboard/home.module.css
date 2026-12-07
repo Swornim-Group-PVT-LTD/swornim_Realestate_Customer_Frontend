@@ -318,18 +318,18 @@
   min-height: clamp(4rem, 7vw, 5.25rem);
   padding: 0.55rem clamp(0.55rem, 1vw, 0.9rem);
   overflow: hidden;
-  border: 1px solid #fbc052b3;
+  border: 1px solid var(--gold);
   border-radius: 0.8rem;
-  box-shadow: 0 0.4rem 0.9rem #10282d55;
+  box-shadow: 0 0.45rem 1.1rem #10282d80;
   transition: transform 220ms ease, border-color 220ms ease;
-  background: var(--teal);
-  color: #fff;
+  background: #fff8eb;
+  color: var(--teal);
 }
 
 .propertyAction img {
   z-index: -2;
   object-fit: cover;
-  object-position: center 55%;
+  object-position: right 55%;
   transition: transform 220ms ease;
 }
 
@@ -337,7 +337,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #12383e 0%, #12383ef4 35%, #12383eba 65%, #12383e38 100%);
+  background: linear-gradient(90deg, #fff8eb 0 55%, #fff8ebed 68%, #fff8eb26 100%);
   content: "";
 }
 
@@ -349,11 +349,12 @@
   align-content: start;
   gap: 0.28rem;
   min-width: 0;
+  max-width: 72%;
 }
 
 .actionTitle {
-  color: var(--gold);
-  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  color: var(--teal);
+  font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
@@ -363,7 +364,7 @@
   font-size: clamp(0.65rem, 1.15vw, 0.75rem);
   font-weight: 600;
   line-height: 1.25;
-  text-shadow: 0 1px 3px #10282d;
+  color: var(--teal);
 }
 
 .actionArrow {
@@ -373,8 +374,8 @@
   width: clamp(1.4rem, 3vw, 1.9rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--teal);
+  background: var(--teal);
+  color: var(--gold);
 }
 
 .actionArrow svg { width: 62%; }

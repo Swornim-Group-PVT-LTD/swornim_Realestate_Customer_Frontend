@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Footer from "./footer/footer";
 import Header from "./header/header";
 import ContactToggle from "./contactToggle/page";
 import { Suspense } from "react";
@@ -27,7 +26,6 @@ export default function RootLayout({
             <main className="flex flex-1 flex-col">{children}</main>
           </Suspense>
           <ContactToggle />
-          <Footer />
         </div>
       </body>
     </html>

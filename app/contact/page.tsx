@@ -1,3 +1,4 @@
+import { contactPhone, contactPhoneHref } from "../contactInfo/phone";
 import { ArrowUpRightIcon, ClockIcon, EnvelopeIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import ContactAgentForm from "../contactAgentForm/darkForm";
@@ -26,7 +27,7 @@ export default function Contact() {
             <h2 id="office-heading">Our Ridgehaven office</h2>
             <address>
               <p><MapPinIcon aria-hidden="true" />{officeAddress}</p>
-              <p><PhoneIcon aria-hidden="true" /><a href="tel:+61415765234">+61 415 765 234</a></p>
+              <p><PhoneIcon aria-hidden="true" /><a href={contactPhoneHref}>{contactPhone}</a></p>
               <p><EnvelopeIcon aria-hidden="true" /><a href="mailto:info@merorealestate.com.au">info@merorealestate.com.au</a></p>
               <p><ClockIcon aria-hidden="true" />Monday–Friday, 9:00 am–5:00 pm</p>
             </address>

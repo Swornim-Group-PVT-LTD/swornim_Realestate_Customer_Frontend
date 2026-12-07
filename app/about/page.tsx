@@ -1,3 +1,4 @@
+import { contactPhone, contactPhoneHref } from "../contactInfo/phone";
 import { ArrowRightIcon, CheckIcon, ClockIcon, EnvelopeIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import Link from "next/link";
@@ -96,7 +97,7 @@ export default function About() {
               <h2>Our Ridgehaven office</h2>
               <address>
                 <p><MapPinIcon aria-hidden="true" />29 Jennifer Avenue, Ridgehaven SA 5097</p>
-                <p><PhoneIcon aria-hidden="true" /><a href="tel:+61415765234">+61 415 765 234</a></p>
+                <p><PhoneIcon aria-hidden="true" /><a href={contactPhoneHref}>{contactPhone}</a></p>
                 <p><EnvelopeIcon aria-hidden="true" /><a href="mailto:info@merorealestate.com.au">info@merorealestate.com.au</a></p>
                 <p><ClockIcon aria-hidden="true" />Monday–Friday, 9:00 am–5:00 pm</p>
               </address>

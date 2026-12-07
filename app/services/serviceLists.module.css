@@ -33,10 +33,10 @@
   min-width: 0;
   min-height: 6.75rem;
   padding: 1rem;
-  border: 1px solid transparent;
+  border: 1px solid #e8dcc4;
   border-radius: 0.875rem;
-  background: linear-gradient(115deg, #083a47, #0c6172);
-  color: #fff;
+  background: #fff;
+  color: #12383e;
   text-align: left;
   transition: box-shadow 150ms ease, border-color 150ms ease;
 }
@@ -52,7 +52,7 @@
 }
 
 .card h3 { font-size: 1.125rem; font-weight: 750; }
-.card p { margin-top: 0.2rem; color: #d7f0f4; font-size: 0.875rem; }
+.card p { margin-top: 0.2rem; color: #496165; font-size: 0.875rem; }
 
 .icon {
   display: grid;

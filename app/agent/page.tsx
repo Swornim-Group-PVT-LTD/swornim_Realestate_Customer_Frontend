@@ -8,7 +8,7 @@ import { Spinner } from "flowbite-react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import logo from "../../public/logo.png";
+import noAvatar from "../../public/noavatar.png";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import styles from "./team.module.css";
 
@@ -90,7 +90,7 @@ const Agent = () => {
                     <Link href={`/agent/agentViewDetails/${agent.id}`} className={styles.profile}>
                       <div className={styles.portrait}>
                         <Image
-                          src={agent.agentImgPath ? `${SERVER_URL}${agent.agentImgPath}` : logo}
+                          src={agent.agentImgPath ? `${SERVER_URL}${agent.agentImgPath}` : noAvatar}
                           className={agent.agentImgPath ? styles.photo : styles.placeholder}
                           alt=""
                           fill

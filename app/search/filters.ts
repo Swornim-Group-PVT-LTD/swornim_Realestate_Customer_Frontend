@@ -1,4 +1,6 @@
 export const emptyFilters = {
+  PropertyStatus: "",
+  Location: "",
   CategoryId: "",
   SubCategoryId: "",
   MinPrice: "",

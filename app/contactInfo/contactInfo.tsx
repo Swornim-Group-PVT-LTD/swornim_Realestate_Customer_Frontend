@@ -1,3 +1,4 @@
+import { contactPhone, contactPhoneHref } from "./phone";
 import Link from "next/link";
 import { FaInstagram } from "react-icons/fa";
 import { FaTiktok } from "react-icons/fa6";
@@ -14,10 +15,10 @@ const ContactInfo = () => {
             Call us @
             <span className="ml-2">
               <a
-                href="tel:+61415765234"
+                href={contactPhoneHref}
                 className="text-white hover:text-cyan-900"
               >
-                +61 415 765 234
+                {contactPhone}
               </a>
             </span>
           </span>

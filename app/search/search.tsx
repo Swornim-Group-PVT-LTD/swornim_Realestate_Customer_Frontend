@@ -40,7 +40,7 @@ export default function Search() {
   useEffect(() => {
     const restored = parseFilters(query);
     setFilters(restored);
-    if (details.current && moreFilters.some(([key]) => restored[key] !== "")) {
+    if (details.current && (restored.PropertyStatus || restored.Location || moreFilters.some(([key]) => restored[key] !== ""))) {
       details.current.open = true;
     }
   }, [query]);
@@ -127,6 +127,14 @@ export default function Search() {
       <details ref={details}>
         <summary>More filters</summary>
         <div className={styles.extra}>
+          <select aria-label="Property status" value={filters.PropertyStatus}
+            onChange={(event) => setFilters({ ...filters, PropertyStatus: event.target.value })}>
+            <option value="">Any status</option>
+            <option value="Buy">Buy</option>
+            <option value="Rent">Rent</option>
+          </select>
+          <input type="search" aria-label="Location" placeholder="Location" value={filters.Location}
+            onChange={(event) => setFilters({ ...filters, Location: event.target.value })} />
           {moreFilters.map(([key, label]) => <div key={key}>{numberInput(key, label)}</div>)}
         </div>
       </details>

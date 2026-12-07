@@ -1,18 +1,18 @@
 .background {
   flex: 1;
-  background: #074b5a;
+  background: #f0f6f5;
 }
 
 .team {
   max-width: 80rem;
   margin: 0 auto;
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1.75rem, 4vw, 3rem);
-  color: white;
+  color: #12383e;
   text-align: center;
 }
 
 .team h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.04em; }
-.subtitle { margin: 0.3rem 0 2rem; color: #e0f0f3; }
+.subtitle { margin: 0.3rem 0 2rem; color: #496165; }
 
 .cards { --team-gap: var(--card-gap, 2rem); }
 .cards :global(.slick-list) { margin-inline: calc(-0.5 * var(--team-gap)); }
@@ -20,8 +20,8 @@
 .cards :global(.slick-prev) { left: -1.6rem; }
 .cards :global(.slick-next) { right: -1.6rem; }
 .cards :global(.slick-dots) { position: static; margin-top: 0.75rem; }
-.cards :global(.slick-dots li button::before) { color: #e0f0f3; opacity: 0.65; }
-.cards :global(.slick-dots li.slick-active button::before) { color: #ffac72; opacity: 1; }
+.cards :global(.slick-dots li button::before) { color: #496165; opacity: 0.65; }
+.cards :global(.slick-dots li.slick-active button::before) { color: #805306; opacity: 1; }
 
 .slide { padding-block: 0.25rem 0.55rem; }
 .agent { max-width: 22rem; margin-inline: auto; }
@@ -56,3 +56,5 @@
 .details { display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.5rem; color: var(--mero-logo-orange); font-size: 0.8rem; font-weight: 700; }
 .profile:hover .details { text-decoration: underline; }
 .details svg { width: 0.9rem; }
+
+.cards :global(.slick-arrow::before) { color: #12383e; }

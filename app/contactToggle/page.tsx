@@ -2,12 +2,15 @@
 
 import { Button, Modal } from "flowbite-react";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import ContactAgentForm from "../contactAgentForm/AgentForm";
 import contact from "../../public/contactagent.svg";
 import Image from "next/image";
 import styles from "./contactModal.module.css";
 
 function ContactToggle() {
+  const pathname = usePathname();
+  const isHome = pathname === "/" || pathname === "/dashboard";
   const [openModal, setOpenModal] = useState(false);
 
   const onCloseModal = () => {
@@ -22,7 +25,8 @@ function ContactToggle() {
     <>
       <Button
         id="noBorder"
-        style={{ backgroundColor: "var(--mero-contact-orange)" }}
+        aria-label="Contact an agent"
+        style={{ backgroundColor: isHome ? "#12383e" : "var(--mero-contact-orange)" }}
         className="fixed right-5 bottom-5 md:right-10 md:bottom-10 rounded-full shadow-lg"
         onClick={() => setOpenModal(true)}
       >

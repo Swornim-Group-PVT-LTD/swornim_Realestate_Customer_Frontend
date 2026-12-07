@@ -15,6 +15,7 @@ interface SearchListing extends Listing {
   categoryId: string;
   subCategoryId: string;
   area: number;
+  address?: string;
 }
 
 type ResultsState =
@@ -45,7 +46,10 @@ export default function SearchResultsPage() {
 }
 
 function matchesFilters(listing: SearchListing, filters: PropertyFilters) {
-  return (!filters.CategoryId || listing.categoryId === filters.CategoryId)
+  const location = filters.Location.toLowerCase();
+  return (!filters.PropertyStatus || listing.propertyStatusValue === filters.PropertyStatus)
+    && (!location || [listing.address, listing.productName].some((value) => value?.toLowerCase().includes(location)))
+    && (!filters.CategoryId || listing.categoryId === filters.CategoryId)
     && (!filters.SubCategoryId || listing.subCategoryId === filters.SubCategoryId)
     && (!filters.RoomCount || listing.roomCount === Number(filters.RoomCount))
     && (!filters.BathRoomCount || listing.bathRoomCount === Number(filters.BathRoomCount))

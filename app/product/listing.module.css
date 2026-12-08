@@ -1,7 +1,7 @@
 .listings {
-  max-width: 80rem;
+  max-width: var(--listings-max-width, 80rem);
   margin: 0 auto;
-  padding: 2rem clamp(1.25rem, 3vw, 2rem);
+  padding: 2rem var(--listings-gutter, clamp(1.25rem, 3vw, 2rem));
 }
 
 .available { color: #12383e; }
@@ -52,7 +52,7 @@
   font-size: 0.875rem;
 }
 
-.carousel { padding-inline: 0.35rem; }
+.carousel { padding-inline: var(--listing-carousel-inset, 0.35rem); }
 .carousel :global(.slick-list) { margin-inline: calc(-0.5 * var(--card-gap, 1.5rem)); }
 .carousel :global(.slick-slide) { padding-inline: calc(0.5 * var(--card-gap, 1.5rem)); }
 .carousel :global(.slick-prev) { left: -1.35rem; }

@@ -4,7 +4,7 @@ export default {
     domains: [
       "localhost",
       "testapi.onlinecollegenotes.com",
-      "realestate.swornimgroup.com.np",
+      "merorealestateapi.swornimgroup.com.np",
     ],
     remotePatterns: [
       {
@@ -20,7 +20,7 @@ export default {
       },
       {
         protocol: "https",
-        hostname: "realestate.swornimgroup.com.np",
+        hostname: "merorealestateapi.swornimgroup.com.np",
         pathname: "/**",
       },
     ],
